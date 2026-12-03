@@ -1,0 +1,30 @@
+{
+  "name": "OmniOrder Zero-Trust Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    },
+    "ghcr.io/devcontainers/features/terraform:1": {
+      "version": "1.9.8",
+      "installTFsec": true
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "runArgs": [
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges:true"
+  ],
+  "postCreateCommand": "mkdir -p ~/.local/bin && ARCH=$(uname -m | sed 's/x86_64/x64/;s/aarch64/arm64/') && curl -fL \"https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_${ARCH}.tar.gz\" | tar -xz -C ~/.local/bin gitleaks && python3 -m pip install --user pre-commit detect-secrets",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hashicorp.terraform",
+        "ms-python.python",
+        "google.geminicodeassist"
+      ]
+    }
+  }
+}
